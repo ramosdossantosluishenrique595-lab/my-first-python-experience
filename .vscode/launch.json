@@ -5,7 +5,7 @@
             "name": "Python Package: ecommerce",
             "type": "debugpy",
             "request": "launch",
-            "module": "ecommerce"
+            "program": "${file}"
         }
     ]
 }
