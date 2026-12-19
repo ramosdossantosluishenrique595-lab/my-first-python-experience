@@ -1,10 +1,12 @@
-import random
+import json
+from pathlib import Path
 
-class Dice:
-    def roll(self):
-        roll1 = [1, 2, 3, 4, 5, 6]
-        roll2 = [1, 2, 3, 4, 5, 6]
-        print(f"({random.choice(roll1)}, {random.choice(roll2)})")
+payload = {"user": "Luís", "active": True}
 
-dice = Dice()
-dice.roll()
+text = json.dumps(payload, indent=2)
+
+with Path("user.json").open("w", encoding="utf-8") as f:
+    json.dump(payload, f, indent=2)
+
+with Path("user.json").open("r", encoding="utf-8") as f:
+    data = json.load(f)
