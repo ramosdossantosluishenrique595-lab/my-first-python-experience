@@ -1,12 +1,25 @@
-import json
-from pathlib import Path
+import openpyxl as xl
+from openpyxl.chart import BarChart, Reference
 
-payload = {"user": "Luís", "active": True}
+wb = xl.load_workbook('transactions.xlsx')
+sheet = wb.active
+cell = sheet['a1']
+cell = sheet.cell(1, 1)
 
-text = json.dumps(payload, indent=2)
+for row in range(2, sheet.max_row + 1):
+    cell = sheet.cell(row, 3)
+    corrected_price = cell.value * 0.9
+    corrected_price_cell = sheet.cell(row, 4)
+    corrected_price_cell_value = corrected_price
 
-with Path("user.json").open("w", encoding="utf-8") as f:
-    json.dump(payload, f, indent=2)
+values = Reference(sheet, 
+          min_row=2, 
+          max_row=sheet.max_row,
+          min_col=4,
+          max_col=4)
 
-with Path("user.json").open("r", encoding="utf-8") as f:
-    data = json.load(f)
+chart = BarChart()
+chart.add_data(values)
+sheet.add_chart(chart, 'e2')
+
+wb.save('transactions2.xlsx')
