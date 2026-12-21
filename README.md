@@ -11,6 +11,8 @@ A collection of Python exercises and notes from the channel "Programming with Mo
 - Modules
 - Directories
 - Pypi and Pip
+- Basic libraries (random, math, json, csv, pathlib, openpyxl)
+- Automation
 
 # Running in your computer
 
